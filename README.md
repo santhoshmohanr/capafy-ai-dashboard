@@ -1,0 +1,1 @@
+Capafy AI Dashbaord - Customized Chorme Plugin AI Dashboard. Used to setup and Store the learning topics, Keep adding the notes, Create Weekly Task Planner, Store important websites, or Stories or Blog link using AI chat. 
