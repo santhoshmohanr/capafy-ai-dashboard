@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "Learn Rust Rig",
+      "day": "2026-12-23",
+      "done": true
+    },
+    {
+      "id": "task-2",
+      "title": "Complete EAG assignment",
+      "day": null,
+      "done": true
+    },
+    {
+      "id": "b78ac347-cc84-4186-b130-547f4c7bef27",
+      "title": "Research JEPA Architecture",
+      "day": null,
+      "done": false
+    }
+  ],
+  "topics": [
+    {
+      "id": "da9fb36a-d55a-4e81-a5ea-3534fef6ab1b",
+      "topic": "JEPA Architecture",
+      "links": [],
+      "details": [
+        "JEPA (Java Enterprise Patterns Architecture) is a design pattern framework for enterprise Java applications. It emphasizes modularization and reusability through well-defined components. This architecture promotes a separation of concerns, making it easier to maintain and develop enterprise applications. Research into best practices for implementing JEPA can include evaluating its impact on performance and scalability."
+      ]
+    },
+    {
+      "id": "76bf651f-c95e-4ebc-b037-2048dd9ffc8b",
+      "topic": "Data Structure and Algorithm",
+      "links": [
+        "https://www.geeksforgeeks.org/data-structures/",
+        "https://www.freecodecamp.org/news/data-structures-in-javascript/",
+        "https://www.khanacademy.org/computing/computer-science/algorithms"
+      ],
+      "details": [
+        "Explore various types of data structures: arrays, linked lists, stacks, queues, trees, and graphs.",
+        "Understand fundamental algorithms: sorting, searching, and recursion.",
+        "Learn about time and space complexity analysis."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-1",
+      "chat_id": "chat-1",
+      "text": "Learn Rust tool calling",
+      "at": "2026-12-21 16:30"
+    }
+  ],
+  "sources": [],
+  "stories": [
+    {
+      "id": "7836883c-84d9-46c0-a9af-5b859f5e3560",
+      "title": "Tiktokenizer",
+      "url": "https://tiktokenizer.vercel.app/"
+    },
+    {
+      "id": "ec9e19ed-6c88-45eb-85a8-d0a35cd1f03f",
+      "title": "Working with Iterator Chains in Rust",
+      "url": "https://medium.com/dev-genius/working-with-iterator-chains-in-rust-a485ca14c532"
+    },
+    {
+      "id": "f26817b0-4a8b-4c9f-a642-32c3af1e403c",
+      "title": "Datastructure and Algorithm",
+      "url": "https://www.datastructureandalgorithm.com/"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Capafy AI Dashboard",
+  "version": "0.1.0",
+  "description": "A new-tab dashboard with a chat agent that manages top stories, tasks, learning and notes.",
+  "chrome_url_overrides": { "newtab": "src/newtab.html" },
+  "permissions": ["storage", "search"],
+  "host_permissions": ["http://127.0.0.1/*", "http://localhost/*"]
+}

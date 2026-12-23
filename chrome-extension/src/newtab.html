@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personalized AI Dashboard</title>
+<meta name="claude:search" content="Personalized AI Dashboard: a light personal new-tab page. A chat bar pinned to the bottom, with suggestion chips, New chat and Send, talks to a backend AI agent that manages four widgets: top stories, learning topics and notes (each with an Explain button that loads a request into the chat box), weekly tasks, learning topics with links, and short notes. A Developer mode switch adds a logs widget showing backend tool and model calls. Shows sample data when no backend is connected.">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div class="frame">
+  <header class="hero">
+    <div>
+      <h1>Personalized AI Dashboard</h1>
+      <p class="muted"><span id="greeting">Hello</span> · <span id="date"></span></p>
+    </div>
+    <div class="actions">
+      <span id="status" class="pill" role="status"></span>
+      <button id="dev-toggle" class="switch" type="button" role="switch" aria-checked="false"><span class="knob"></span>Developer mode</button>
+    </div>
+  </header>
+
+  <main id="grid" class="grid">
+    <section class="card" aria-label="Top stories">
+      <div class="card-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6Z"/></svg><h2>Top stories</h2><div class="tag-row"><span class="tag" id="c-news"></span><button id="news-refresh" class="explain-btn" type="button">Refresh</button></div></div>
+      <div id="news" class="body"></div>
+    </section>
+    <section class="card" aria-label="Tasks this week">
+      <div class="card-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18m-11 5 2 2 4-4"/></svg><h2>Tasks this week</h2><span class="tag" id="c-tasks"></span></div>
+      <div id="tasks" class="body"></div>
+    </section>
+    <section class="card" aria-label="Learning">
+      <div class="card-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><h2>Learning</h2><span class="tag" id="c-learning"></span></div>
+      <div id="learning" class="body"></div>
+    </section>
+    <section class="card" aria-label="Notes">
+      <div class="card-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></svg><h2>Notes</h2><span class="tag" id="c-notes"></span></div>
+      <div id="notes" class="body"></div>
+    </section>
+    <section id="dev-widget" class="card dev" aria-label="Developer logs" hidden>
+      <div class="card-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg><h2>Developer logs</h2><span class="tag" id="c-dev"></span></div>
+      <div class="dev-tools">
+        <div id="dev-filter" class="dev-actions" role="group" aria-label="Filter logs"><button class="explain-btn on" type="button" data-f="all">All</button><button class="explain-btn" type="button" data-f="tool">Tools</button><button class="explain-btn" type="button" data-f="model">Model</button><button class="explain-btn" type="button" data-f="error">Errors</button></div>
+        <div class="dev-actions"><button id="dev-copy" class="explain-btn" type="button">Copy JSON</button><button id="dev-clear" class="explain-btn" type="button">Clear</button></div>
+      </div>
+      <p id="dev-meta" class="dev-meta"></p>
+      <div id="dev" class="body"></div>
+    </section>
+  </main>
+</div>
+
+<div class="dock">
+  <div class="dock-tools"><button id="hide-chat" class="link-btn" type="button" hidden>Hide chat</button></div>
+  <div id="transcript" class="transcript" aria-live="polite" hidden></div>
+  <div id="chips" class="chips"></div>
+  <form id="composer" class="composer">
+    <textarea id="msg" rows="1" placeholder="Ask or tell the agent, e.g. “Add task: learn AI agents on Friday”" aria-label="Message" autofocus></textarea>
+    <button id="new-chat" class="btn" type="button">New chat</button>
+    <button id="send" class="btn primary" type="submit">Send</button>
+  </form>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="api.js"></script>
+<script src="newtab.js"></script>
+</body>
+</html>

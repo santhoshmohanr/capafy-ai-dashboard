@@ -1,0 +1,25 @@
+[package]
+name = "rust-ai-agents"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+
+axum = "0.8"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+dotenvy = "0.15"
+anyhow = "1"
+thiserror = "2"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+chrono = { version = "0.4.46", features = ["serde"] }
+rig-core = "0.47.2"
+rig-agent = "0.47.2"
+rig = "0.47.2"
+url = "2.5.9"
