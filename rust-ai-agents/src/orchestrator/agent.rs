@@ -138,15 +138,6 @@ impl AIOrchestrator {
             }
         };
 
-        // Retrieve actual tool execution logs.
-        let steps = tracker.get_steps().await;
-
-        let tool_calls: Vec<Step> = steps
-            .iter()
-            .filter(|step| matches!(&step.kind, StepKind::Tool))
-            .cloned()
-            .collect();
-
         let total_duration_ms = started_at.elapsed().as_millis() as u64;
 
         let agent_logs = hook.finish(completed).await;

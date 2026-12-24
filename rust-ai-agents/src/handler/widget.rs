@@ -8,7 +8,7 @@ pub async fn update_widget(
 ) -> Result<Json<WidgetState>, ApiError> {
     // Validate supported widget operations.
     match (request.kind.as_str(), request.action.as_str()) {
-        ("task", "toggle") | ("task", "delete") | ("note", "delete") | ("learning", "delete") => {}
+        ("task", "toggle") | ("task", "delete") | ("note", "delete") | ("learning", "delete") |  ("stories", "delete") => {}
 
         _ => {
             return Err(ApiError::bad_request("unknown widget action"));
@@ -35,6 +35,10 @@ pub async fn update_widget(
 
                 ("learning", "delete") => {
                     state.topics.retain(|topic| topic.id != request.id);
+                }
+
+                ("stories", "delete") => {
+                    state.stories.retain(|topic| topic.id != request.id);
                 }
 
                 _ => unreachable!(),

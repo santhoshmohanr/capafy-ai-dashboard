@@ -64,20 +64,13 @@ Open `chrome://extensions`, enable Developer Mode, and load the frontend folder 
 
 ## Sample Prompts
 
-- Explain JEPA architecture and create a learning topic.
-- Add a task to learn Rust agent development.
-- Save this explanation to my existing notes.
-- Add GitHub to my top stories.
-- Show my pending tasks.
+- Task Planner --> <Plan my week with these tasks: The School of AI EAG V4 Session 3 Assignment>
 
-## Testing and Demo Video
+- Learning --> <Add a learning topic and research it: Recursive Self-Improvement in an Edge AI system deployed inside a vehicle>
 
-Run backend checks from the backend directory:
+- Add a note --> <Add a note: Key Distinctions: LLMs vs RAG vs AI Agents. Think of a spectrum. At one end is a plain LLM: text in, text out. In the middle is RAG: the same model, grounded in your documents. At the other end is an agent: a model that can act. Pick a request below and see what each one can do with it.>
 
-```bash
-cargo check
-cargo test
-```
+- Add Top Stories / Sites / Blogs --> <Add this link to top stories: Blender MCP https://www.youtube.com/watch?v=oN1LoMz-6VM>
 
 The demo covers multi-intent classification, AI tool execution, conversational memory, note updates, JSON persistence, and Developer Mode iteration logs.
 

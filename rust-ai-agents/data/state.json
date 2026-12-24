@@ -1,24 +1,25 @@
 {
   "tasks": [
     {
-      "id": "task-1",
-      "title": "Learn Rust Rig",
-      "day": "2026-12-23",
-      "done": true
-    },
-    {
-      "id": "task-2",
-      "title": "Complete EAG assignment",
+      "id": "cebcf697-cc76-40bc-a64d-10709bea6694",
+      "title": "The School of AI EAG V4 Session 3 Assignment",
       "day": null,
-      "done": true
+      "done": false
     }
   ],
   "topics": [
     {
-      "id": "d2f56397-12b8-4f12-9f7d-41745abe0ac6",
-      "topic": "Joint Embedding Predictive Architecture (JEPA)",
-      "links": [],
-      "details": []
+      "id": "443a713f-fc1b-4906-a79f-5471363cc176",
+      "topic": "Recursive Self-Improvement in an Edge AI system deployed inside a vehicle",
+      "links": [
+        "https://www.example.com/research-on-edge-ai",
+        "https://www.example.com/self-improvement-in-ai"
+      ],
+      "details": [
+        "Explores how Edge AI systems can improve their performance via self-optimization techniques.",
+        "Discusses implications for safety and efficiency in autonomous vehicles.",
+        "Examines potential challenges including computational limits and ethical considerations."
+      ]
     }
   ],
   "notes": [
@@ -27,6 +28,12 @@
       "chat_id": "chat-1",
       "text": "Learn Rust tool calling",
       "at": "2026-12-21 16:30"
+    },
+    {
+      "id": "3e9cd72d-d746-4764-9382-8b3e619837ac",
+      "chat_id": "add3f50c-8f8b-4dce-8869-5535b1023e2f",
+      "text": "Key Distinctions: LLMs vs RAG vs AI Agents\n\nThink of a spectrum. At one end is a plain LLM: text in, text out. In the middle is RAG: the same model, grounded in your documents. At the other end is an agent: a model that can act. Pick a request below and see what each one can do with it.",
+      "at": "2026-12-24 09:40"
     }
   ],
   "sources": [],
@@ -42,9 +49,9 @@
       "url": "https://medium.com/dev-genius/working-with-iterator-chains-in-rust-a485ca14c532"
     },
     {
-      "id": "f26817b0-4a8b-4c9f-a642-32c3af1e403c",
-      "title": "Datastructure and Algorithm",
-      "url": "https://www.datastructureandalgorithm.com/"
+      "id": "c0f888eb-b46d-46ea-b8a7-0a85fa7c33c0",
+      "title": "Blender MCP",
+      "url": "https://www.youtube.com/watch?v=oN1LoMz-6VM"
     }
   ]
 }

@@ -12,7 +12,7 @@
      stories: [{ id, title, url }]   // top stories; optional extra fields: source, published (older shape still read: news: { items, errors })
    }
    ================================================================== */
-const CONFIG = { API_BASE: "http://127.0.0.1:7878", NAME: "", STORY_KIND: "story" };   // STORY_KIND: the `kind` your /api/widget expects when deleting a top story
+const CONFIG = { API_BASE: "http://127.0.0.1:7878", NAME: "", STORY_KIND: "stories" };   // STORY_KIND: the `kind` your /api/widget expects when deleting a top story
 const DEMO = !CONFIG.API_BASE;
 
 async function call(path, opts = {}) {
@@ -32,5 +32,5 @@ const api = {
   //                     tool_calls_steps: [{ kind: "plan"|"tool"|"verify", tool?, ok, result: "<json string>" }] }],
   //      steps: [{ kind: "tool", tool, ok, result }],   // result is a JSON string: {"data":..., "message":..., "success":...}
   //      state: State }
-  widget: (kind, id, action) => post("/api/widget", { kind, id, action }),                // kind: task|note|learning|story (see CONFIG.STORY_KIND), action: toggle|delete -> State
+  widget: (kind, id, action) => post("/api/widget", { kind, id, action }),                // kind: task|note|learning|stories (see CONFIG.STORY_KIND), action: toggle|delete -> State
 };

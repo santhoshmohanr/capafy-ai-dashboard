@@ -355,3 +355,13 @@ body { padding: 8px clamp(8px, 1.2vw, 20px) calc(var(--dock-h, 100px) + 8px + en
 .composer .btn { font-size: .78rem; padding: 6px 14px; }
 .transcript { margin-bottom: 6px; padding: 10px; max-height: 30vh; }
 .link-btn { margin-bottom: 4px; }
+
+/* ===== Header and page colours (widgets and chat bar keep the colours above) ===== */
+:root { --page: #ece9f7; --frame-bg: #f4f2fb; --frame-line: #d8d3ee; --hero-from: #2b2f8f; --hero-to: #4f46e5; }
+body { background: var(--page); }
+.frame { background: var(--frame-bg); border-color: var(--frame-line); }
+.dock { background: linear-gradient(to top, var(--page) 70%, rgba(236, 233, 247, 0)); }
+.hero { background: linear-gradient(135deg, var(--hero-from) 0%, var(--hero-to) 100%); border-color: transparent; }
+.hero h1 { color: #fff; }
+.hero .muted { color: #d9dcff; }
+.hero::after { background: radial-gradient(circle, rgba(255, 255, 255, .16), transparent 70%); }
