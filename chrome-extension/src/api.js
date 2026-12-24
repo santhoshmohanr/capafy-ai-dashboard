@@ -27,7 +27,9 @@ const api = {
   state: () => call("/api/state"),                                                        // -> State
   chat: (chat_id, message) => post("/api/chat", { chat_id, message }),
   // -> { reply, iterations, completed, total_duration_ms, termination_reason,
-  //      agent_logs: [{ iteration, phase, status, summary, duration_ms, completed, tool_calls: [{ kind, tool, ok, result }] }],
+  //      agent_logs: [{ iteration, phase, status, summary, duration_ms, completed,
+  //                     tool_calls_logs: [{ tool, action, ok, result: { data, message, success } }],
+  //                     tool_calls_steps: [{ kind: "plan"|"tool"|"verify", tool?, ok, result: "<json string>" }] }],
   //      steps: [{ kind: "tool", tool, ok, result }],   // result is a JSON string: {"data":..., "message":..., "success":...}
   //      state: State }
   widget: (kind, id, action) => post("/api/widget", { kind, id, action }),                // kind: task|note|learning|story (see CONFIG.STORY_KIND), action: toggle|delete -> State

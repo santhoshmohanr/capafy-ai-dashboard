@@ -21,9 +21,11 @@ function toast(text, kind = "") {
 const tryJson = (s) => { if (typeof s !== "string") return s; try { return JSON.parse(s); } catch { return s; } };
 const fmtMs = (ms) => (ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
 function stepText(s) {
-  if (s.kind !== "tool") return s.result;
-  const r = tryJson(s.result);
-  const m = r && typeof r === "object" ? (r.message || "") : String(r ?? "");
+  const r = tryJson(s.result), o = r && typeof r === "object" ? r : null;
+  if (s.kind === "plan") return `Plan: ${s.tool || "tool"}${o?.action ? " · " + o.action : ""}`;
+  if (s.kind === "verify") return `Verify: ${o?.message || "checked"}`;
+  const out = o?.output ?? o;
+  const m = out && typeof out === "object" ? (out.message || "") : String(out ?? "");
   return `${s.tool}: ${m || "done"}`;
 }
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()));
@@ -237,15 +239,28 @@ $("msg").addEventListener("input", autosize);
 $("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("composer").requestSubmit(); } });
 
 /* ---------- Developer mode: backend logs ---------- */
+const J = (o) => JSON.stringify(o);
 const SAMPLE_LOGS = [
   { request: "Add a learning topic JEPA Architecture and research it" },
   {
-    iteration: 0, phase: "native_execution", status: "success", summary: "Agent execution finished with 2 tool calls", duration_ms: 17236, completed: true,
-    tool_calls: [
-      { kind: "tool", tool: "learning", ok: true, result: "{\"data\":[{\"topic\":\"Agentic AI\"}],\"message\":\"Learning topics retrieved\",\"success\":true}" },
-      { kind: "tool", tool: "learning", ok: true, result: "{\"data\":{\"topic\":\"JEPA Architecture\",\"links\":[]},\"message\":\"Learning topic created successfully\",\"success\":true}" },
+    iteration: 1, phase: "model_execution", status: "success", summary: "Learning topic created successfully", duration_ms: 3468, completed: false,
+    tool_calls_logs: [{ tool: "learning", action: "add", ok: true, result: { data: { topic: "JEPA Architecture", links: [] }, message: "Learning topic created successfully", success: true } }],
+    tool_calls_steps: [
+      { kind: "plan", tool: "learning", ok: true, result: J({ action: "add", arguments: { topic: "JEPA Architecture" }, event: "tool_prediction", status: "predicted", tool: "learning" }) },
+      { kind: "tool", tool: "learning", ok: true, result: J({ action: "add", arguments: { topic: "JEPA Architecture" }, event: "tool_execution", output: { message: "Learning topic created successfully", success: true } }) },
     ],
   },
+  { iteration: 2, phase: "verification", status: "success", summary: "Additional verification required", duration_ms: 6117, completed: false, tool_calls_logs: [],
+    tool_calls_steps: [{ kind: "verify", ok: true, result: J({ event: "verification_requested", message: "Minimum iterations not reached" }) }] },
+  {
+    iteration: 3, phase: "model_execution", status: "success", summary: "Learning topics retrieved", duration_ms: 2150, completed: false,
+    tool_calls_logs: [{ tool: "learning", action: "list", ok: true, result: { data: [{ topic: "JEPA Architecture" }], message: "Learning topics retrieved", success: true } }],
+    tool_calls_steps: [
+      { kind: "plan", tool: "learning", ok: true, result: J({ action: "list", arguments: { action: "list" }, event: "tool_prediction", status: "predicted", tool: "learning" }) },
+      { kind: "tool", tool: "learning", ok: true, result: J({ action: "list", event: "tool_execution", output: { message: "Learning topics retrieved", success: true } }) },
+    ],
+  },
+  { iteration: 4, phase: "final_response", status: "success", summary: "Generated final response", duration_ms: 3992, completed: true, tool_calls_logs: [], tool_calls_steps: [] },
 ];
 let devLogs = DEMO ? SAMPLE_LOGS : [], devMode = false;
 let devMeta = DEMO ? { iterations: 4, completed: true, total_duration_ms: 17236, termination_reason: "completed" } : null;
@@ -262,26 +277,38 @@ function logInfo(e) {
   const cls = bad ? "error" : /tool|function/.test(kind) ? "tool" : /model|llm|assistant/.test(kind) ? "model" : "";
   return { obj, kind, summary, cls };
 }
-// One row per request, per agent phase, and per tool call, so the filters make sense.
+// One row per request, per agent phase, and per plan / tool / verify step, so the filters make sense.
+function stepRow(t) {
+  const r = tryJson(t.result), o = r && typeof r === "object" ? r : null;
+  const out = o?.output ?? o;
+  const msg = out && typeof out === "object" ? (out.message || "") : "";
+  const bad = t.ok === false || out?.success === false;
+  const detail = JSON.stringify({ ...t, result: r }, null, 2);
+  if (t.kind === "plan") return { cls: bad ? "error" : "model", kind: "plan", summary: `${t.tool || "tool"} · ${o?.action || "?"} (planned)`, detail };
+  if (t.kind === "verify") return { cls: bad ? "error" : "model", kind: "verify", summary: o?.message || "verification", detail };
+  return { cls: bad ? "error" : "tool", kind: "tool", summary: [t.tool, o?.action, msg].filter(Boolean).join(" · "), detail };
+}
+function callRow(t) {   // tool_calls_logs entry (or the older tool_calls entry)
+  const res = tryJson(t.result);
+  const msg = res && typeof res === "object" ? (res.message || "") : String(res ?? "");
+  const bad = t.ok === false || res?.success === false;
+  return { cls: bad ? "error" : "tool", kind: "tool", summary: [t.tool, t.action, msg].filter(Boolean).join(" · "), detail: JSON.stringify({ ...t, result: res }, null, 2) };
+}
 function flattenLogs(list) {
   const out = [];
   for (const e of list) {
     if (e && typeof e === "object" && e.request !== undefined) {
       out.push({ cls: "", kind: "request", summary: String(e.request), detail: String(e.request) });
-    } else if (e && typeof e === "object" && (e.phase || e.tool_calls)) {
+    } else if (e && typeof e === "object" && (e.phase || e.tool_calls || e.tool_calls_logs || e.tool_calls_steps)) {
       const failed = e.status && e.status !== "success";
-      const { tool_calls, ...rest } = e;
+      const { tool_calls, tool_calls_logs, tool_calls_steps, ...rest } = e;
       out.push({
         cls: failed ? "error" : "model", kind: e.phase || "phase",
         summary: [`iteration ${e.iteration ?? "?"}`, e.status, e.summary, e.duration_ms != null ? fmtMs(e.duration_ms) : ""].filter(Boolean).join(" · "),
         detail: JSON.stringify(rest, null, 2),
       });
-      for (const t of tool_calls || []) {
-        const res = tryJson(t.result);
-        const msg = res && typeof res === "object" ? (res.message || "") : String(res ?? "");
-        const bad = t.ok === false || (res && res.success === false);
-        out.push({ cls: bad ? "error" : "tool", kind: "tool", summary: `${t.tool}${msg ? " · " + msg : ""}`, detail: JSON.stringify({ ...t, result: res }, null, 2) });
-      }
+      const steps = tool_calls_steps || [];
+      out.push(...(steps.length ? steps.map(stepRow) : (tool_calls_logs || tool_calls || []).map(callRow)));
     } else {
       const i = logInfo(e);
       out.push({ cls: i.cls, kind: i.kind, summary: i.summary, detail: i.obj ? JSON.stringify(e, null, 2) : String(e) });

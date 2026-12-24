@@ -11,36 +11,14 @@
       "title": "Complete EAG assignment",
       "day": null,
       "done": true
-    },
-    {
-      "id": "b78ac347-cc84-4186-b130-547f4c7bef27",
-      "title": "Research JEPA Architecture",
-      "day": null,
-      "done": false
     }
   ],
   "topics": [
     {
-      "id": "da9fb36a-d55a-4e81-a5ea-3534fef6ab1b",
-      "topic": "JEPA Architecture",
+      "id": "d2f56397-12b8-4f12-9f7d-41745abe0ac6",
+      "topic": "Joint Embedding Predictive Architecture (JEPA)",
       "links": [],
-      "details": [
-        "JEPA (Java Enterprise Patterns Architecture) is a design pattern framework for enterprise Java applications. It emphasizes modularization and reusability through well-defined components. This architecture promotes a separation of concerns, making it easier to maintain and develop enterprise applications. Research into best practices for implementing JEPA can include evaluating its impact on performance and scalability."
-      ]
-    },
-    {
-      "id": "76bf651f-c95e-4ebc-b037-2048dd9ffc8b",
-      "topic": "Data Structure and Algorithm",
-      "links": [
-        "https://www.geeksforgeeks.org/data-structures/",
-        "https://www.freecodecamp.org/news/data-structures-in-javascript/",
-        "https://www.khanacademy.org/computing/computer-science/algorithms"
-      ],
-      "details": [
-        "Explore various types of data structures: arrays, linked lists, stacks, queues, trees, and graphs.",
-        "Understand fundamental algorithms: sorting, searching, and recursion.",
-        "Learn about time and space complexity analysis."
-      ]
+      "details": []
     }
   ],
   "notes": [

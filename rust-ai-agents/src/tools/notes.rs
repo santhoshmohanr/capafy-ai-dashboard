@@ -1,4 +1,4 @@
-use rig::{tool::Tool};
+use rig::tool::Tool;
 
 use chrono::Local;
 use serde::Deserialize;
@@ -155,7 +155,7 @@ impl Tool for NotesTool {
     type Error = std::convert::Infallible;
     type Args = NoteArgs;
     type Output = ToolResponse;
-    
+
     fn description(&self) -> String {
         "Manage notes belonging to the current \
                  chat. Add, list, update or delete notes. \
