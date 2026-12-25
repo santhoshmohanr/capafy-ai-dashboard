@@ -162,7 +162,7 @@ Reinstallation copies the project's `.env` again, so keep it in sync with your i
 
 ### Learning Topics
 
-> Add a learning topic and research it: Recursive Self-Improvement in an Edge AI system deployed inside a vehicle.
+> Add a learning topic and research it: EAG Session 3 Retrieval Augmented Generation: Features and Limitations.
 
 ### Notes
 

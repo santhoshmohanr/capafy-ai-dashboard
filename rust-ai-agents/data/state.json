@@ -1,46 +1,7 @@
 {
-  "tasks": [
-    {
-      "id": "39c73247-de24-423b-854c-19b941059fab",
-      "title": "The School of AI EAG V4 Session 3 Assignment",
-      "day": "2026-12-25",
-      "done": false
-    },
-    {
-      "id": "9bf33533-f2e2-4cf8-b73f-d1064fc3c08f",
-      "title": "Research about Recursive Self-Improvement in an Edge AI system deployed inside a vehicle",
-      "day": "2026-12-29",
-      "done": false
-    }
-  ],
-  "topics": [
-    {
-      "id": "af96756b-7efc-4456-b229-015cf4811d5b",
-      "topic": "Recursive Self-Improvement in Edge AI systems",
-      "links": [
-        "https://example.com/edge-ai-research"
-      ],
-      "details": [
-        "Explore the concept of recursive self-improvement.",
-        "Investigate applications in Edge AI within vehicles.",
-        "Analyze potential benefits and challenges."
-      ]
-    }
-  ],
-  "notes": [
-    {
-      "id": "42d5e127-6efb-4101-b15a-9a3391276540",
-      "chat_id": "7db42136-d5ee-4c31-9569-edac97219ec5",
-      "text": "Key Distinctions: LLMs vs RAG vs AI Agents. Think of a spectrum. At one end is a plain LLM: text in, text out. In the middle is RAG: the same model, grounded in your documents. At the other end is an agent: a model that can act.",
-      "at": "2026-12-25 12:02"
-    },
-    {
-      "id": "cc1db97c-77c1-4496-9bf7-30ff90235749",
-      "chat_id": "c123cd07-d2c0-4f86-a961-7f6c8978a33f",
-      "text": "Research about Recursive Self-Improvement in an Edge AI system deployed inside a vehicle.",
-      "at": "2026-12-25 12:05"
-    }
-  ],
+  "tasks": [],
+  "topics": [],
+  "notes": [],
   "sources": [],
   "stories": [
     {
@@ -52,11 +13,6 @@
       "id": "ec9e19ed-6c88-45eb-85a8-d0a35cd1f03f",
       "title": "Working with Iterator Chains in Rust",
       "url": "https://medium.com/dev-genius/working-with-iterator-chains-in-rust-a485ca14c532"
-    },
-    {
-      "id": "5dff8078-1540-4bf0-aedb-305f7bdbd4d1",
-      "title": "Blender MCP",
-      "url": "https://www.youtube.com/watch?v=oN1LoMz-6VM"
     }
   ]
 }
