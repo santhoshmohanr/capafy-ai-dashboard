@@ -92,22 +92,28 @@ cargo run
 
 Confirm the terminal logs for successful server startup and Keep the terminal running while using the dashboard.
 
-#### Option B: Automatic System Startup (Linux)
+#### Option B: Automatic Startup (Linux and macOS)
 
 ```bash
 chmod +x install-capafy.sh
 ./install-capafy.sh
 ```
 
-The installation script is designed to build the release executable, install it under `/opt/capafy/`, configure environment variables in `/etc/capafy/capafy.env`, preserve existing installed data, and register a systemd service that starts automatically at boot and restarts on failure.
+The same script works on Linux and macOS. It automatically detects the operating system, builds the Rust release executable, installs the backend, preserves existing installed `data/state.json`, and configures automatic startup and restart on failure. Run it as your normal user, not with `sudo`.
+
+- **Linux:** Uses systemd, starts at system boot, and requests sudo when needed. Installs under `/opt/capafy/` with configuration at `/etc/capafy/capafy.env`.
+- **macOS:** Uses a per-user launchd LaunchAgent, starts at graphical login, and does not require sudo. Installs under `~/Library/Application Support/Capafy/` and uses the installed `.env` file. The Rust backend must load `.env` from its working directory.
 
 Stop any manually running backend before installing the service to avoid port conflicts. Back up important JSON data before installation.
 
 Check the service status:
 
 ```bash
+# Linux
 sudo systemctl status capafy
 
+# macOS
+launchctl print "gui/$(id -u)/com.capafy.backend"
 ```
 
 ### 4. Verify the Backend
