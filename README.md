@@ -25,8 +25,8 @@ An AI-powered Chrome dashboard that helps users manage daily tasks, learning top
 
 ```text
 capafy/
-├── frontend/              # Chrome extension
-├── backend/               # Rust AI backend
+├── chrome-extension/              # Chrome extension
+├── rust-ai-agents/               # Rust AI backend
 │   ├── src/
 │   │   ├── api/           # REST API handlers
 │   │   ├── models/        # Request and response models
@@ -73,6 +73,10 @@ Open `chrome://extensions`, enable Developer Mode, and load the frontend folder 
 - Add a note --> Add a note: Key Distinctions: LLMs vs RAG vs AI Agents. Think of a spectrum. At one end is a plain LLM: text in, text out. In the middle is RAG: the same model, grounded in your documents. At the other end is an agent: a model that can act. Pick a request below and see what each one can do with it.
 
 - Add Top Stories / Sites / Blogs --> Add this link to top stories: Blender MCP https://www.youtube.com/watch?v=oN1LoMz-6VM
+
+MultiTask Utterance : 
+- Add Task, Notes, Learning Plan together : Research about Recursive Self-Improvement in an Edge AI system deployed inside a vehicle, and add detials into notes and ass task for this week.
+
 ```
 The demo covers multi-intent classification, AI tool execution, conversational memory, note updates, JSON persistence, and Developer Mode iteration logs.
 

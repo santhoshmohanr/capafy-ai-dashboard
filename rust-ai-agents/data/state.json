@@ -5,6 +5,12 @@
       "title": "The School of AI EAG V4 Session 3 Assignment",
       "day": null,
       "done": false
+    },
+    {
+      "id": "b3fb74e5-435b-4610-96a8-bf2b45d39e0e",
+      "title": "Research on Recursive Self-Improvement in Edge AI systems deployed in vehicles",
+      "day": "2026-12-30",
+      "done": false
     }
   ],
   "topics": [
@@ -34,6 +40,12 @@
       "chat_id": "add3f50c-8f8b-4dce-8869-5535b1023e2f",
       "text": "Key Distinctions: LLMs vs RAG vs AI Agents\n\nThink of a spectrum. At one end is a plain LLM: text in, text out. In the middle is RAG: the same model, grounded in your documents. At the other end is an agent: a model that can act. Pick a request below and see what each one can do with it.",
       "at": "2026-12-24 09:40"
+    },
+    {
+      "id": "d9894b16-1c4e-47d2-9e1c-705e6298550e",
+      "chat_id": "d5273bae-a0a1-4918-9e20-35c06ab92b46",
+      "text": "Research on Recursive Self-Improvement in Edge AI systems for vehicles. Consider aspects like adaptability, decision-making enhancement, learning from real-time data, and potential challenges in implementation.",
+      "at": "2026-12-25 09:13"
     }
   ],
   "sources": [],
