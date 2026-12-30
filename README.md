@@ -202,7 +202,7 @@ curl http://127.0.0.1:7878/health
 
 The demo covers multi-intent classification, AI tool execution, conversational memory, note updates, JSON persistence, and Developer Mode iteration logs.
 
-[Watch the demo video](YOUR_VIDEO_URL)
+[Watch the demo video](https://www.youtube.com/watch?v=wisJugBvdik)
 
 ## Project Status
 
